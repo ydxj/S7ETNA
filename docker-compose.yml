@@ -1,0 +1,50 @@
+# Local development infrastructure for S7ETNA.
+# Synthetic data only — never load real patient records into this environment.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: s7etna-postgres
+    environment:
+      POSTGRES_USER: s7etna
+      POSTGRES_PASSWORD: s7etna_dev_pw
+      POSTGRES_DB: s7etna
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infrastructure/database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U s7etna"]
+      interval: 5s
+      retries: 10
+
+  pg-backup:
+    image: postgres:16-alpine
+    container_name: s7etna-pg-backup
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: s7etna_dev_pw
+    volumes:
+      - ./infrastructure/database/backups:/backups
+      - ./infrastructure/database/backup.sh:/backup.sh:ro
+    entrypoint: ["/bin/sh", "/backup.sh"]
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/api.Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://s7etna:s7etna_dev_pw@postgres:5432/s7etna?schema=public
+    env_file:
+      - apps/api/.env
+    ports:
+      - "4000:4000"
+    profiles: ["full"]
+
+volumes:
+  pgdata:
