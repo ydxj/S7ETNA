@@ -1,0 +1,27 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-serif/500.css';
+@import '@fontsource/ibm-plex-serif/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-canvas text-ink-900 antialiased; font-size: 16px; line-height: 1.6; }
+  ::selection { @apply bg-teal-100; }
+  :focus-visible { outline: 2px solid theme('colors.teal.500'); outline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+@layer components {
+  .num { font-variant-numeric: tabular-nums; }
+  .eyebrow { @apply text-[12.5px] font-semibold uppercase tracking-[0.14em] text-teal-700; }
+  .h-display { @apply font-serif font-semibold tracking-[-0.015em] text-ink-900; }
+  .rule { background-image: linear-gradient(to right, theme('colors.ink.200') 50%, transparent 0); background-size: 8px 1px; background-repeat: repeat-x; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

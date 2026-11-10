@@ -1,0 +1,1 @@
+CREATE DATABASE s7etna_test;

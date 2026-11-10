@@ -1,0 +1,24 @@
+{
+  "name": "s7etna",
+  "private": true,
+  "version": "0.1.0",
+  "description": "S7ETNA — صحتنا — One Identity. One Connected Healthcare Ecosystem.",
+  "packageManager": "pnpm@10.10.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build:packages": "pnpm -r --filter \"./packages/*\" run build",
+    "build": "pnpm build:packages && pnpm --filter @s7etna/api build && pnpm --filter @s7etna/desktop build",
+    "typecheck": "pnpm build:packages && pnpm -r run typecheck",
+    "lint": "pnpm -r run lint",
+    "test": "pnpm build:packages && pnpm -r run test",
+    "api:dev": "pnpm --filter @s7etna/api dev",
+    "desktop:dev": "pnpm --filter @s7etna/desktop dev",
+    "mobile:start": "pnpm --filter @s7etna/mobile start",
+    "db:migrate": "pnpm --filter @s7etna/api prisma:migrate",
+    "db:seed": "pnpm --filter @s7etna/api seed",
+    "db:reset": "pnpm --filter @s7etna/api db:reset"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  }
+}
