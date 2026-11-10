@@ -1,0 +1,27 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-canvas text-ink-900 antialiased; font-size: 14px; line-height: 1.45; }
+  html[dir='rtl'] body { @apply font-arabic; }
+  ::selection { @apply bg-teal-100; }
+  :focus-visible { outline: 2px solid theme('colors.teal.500'); outline-offset: 2px; }
+  h1, h2, h3 { @apply text-ink-900; letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+  .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-none { scrollbar-width: none; }
+  .scroll-none::-webkit-scrollbar { display: none; }
+  .scroll-thin::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded; }
+}
