@@ -1,0 +1,79 @@
+{
+  "expo": {
+    "name": "S7ETNA",
+    "slug": "s7etna",
+    "scheme": "s7etna",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "backgroundColor": "#FAF8F4",
+    "ios": {
+      "bundleIdentifier": "ma.s7etna.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NFCReaderUsageDescription": "S7ETNA lit la carte d'identification médicale du patient (aucune donnée médicale n'est stockée sur la carte).",
+        "NSCameraUsageDescription": "La caméra sert à scanner le QR code d'identification du patient.",
+        "NSFaceIDUsageDescription": "Déverrouiller S7ETNA avec Face ID."
+      },
+      "entitlements": {
+        "com.apple.developer.nfc.readersession.formats": [
+          "NDEF"
+        ]
+      }
+    },
+    "android": {
+      "package": "ma.s7etna.app",
+      "permissions": [
+        "android.permission.NFC",
+        "android.permission.CAMERA",
+        "android.permission.USE_BIOMETRIC"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#14675F"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "La caméra sert à scanner le QR code d'identification du patient."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Déverrouiller S7ETNA avec Face ID."
+        }
+      ],
+      [
+        "react-native-nfc-manager",
+        {
+          "nfcPermission": "S7ETNA lit la carte d'identification médicale du patient.",
+          "selectIdentifiers": [],
+          "includeNdefEntitlement": true
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false,
+      "tsconfigPaths": true
+    },
+    "extra": {
+      "apiUrl": "http://192.168.1.113:4000"
+    },
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FAF8F4"
+    }
+  }
+}
